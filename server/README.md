@@ -1,17 +1,18 @@
 # Express.js + TypeScript Server
 
-This project is a simple Express.js server written in TypeScript.
+Express API for forgent-task. Full setup, environment variables, and the UI flow are in the [root README](../README.md).
 
 ## Getting Started
 
-### Install dependencies
+From this `server/` directory:
 
-```
+```bash
+cp .env.example .env.local
+mkdir -p data
 npm install
+npm run run
 ```
 
-### Run the server
+Set `ANTHROPIC_API_KEY` in `.env.local`. The process listens on `PORT` from that file, or `3001` if `PORT` is unset.
 
-```
-npm run start
-```
+Other scripts: `npm run watch` (restart on file change) and `npm test` (Vitest). There is no `npm run start` script.
