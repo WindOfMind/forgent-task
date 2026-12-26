@@ -29,7 +29,7 @@ Edit `server/.env.local` and set `ANTHROPIC_API_KEY`. The server loads `.env.loc
 | `PORT` | Yes | Defaults to `3001` if unset |
 | `ANTHROPIC_API_KEY` | Yes | Required for PDF upload and answering questions |
 | `ANTHROPIC_MAX_TOKENS` | Yes | Defaults to `1024 * 1024 * 1024` if unset. `.env.example` sets `1024` |
-| `ANTHROPIC_MODEL` | No | Present in `.env.example`. The client always uses `claude-sonnet-4-20250514` |
+| `ANTHROPIC_MODEL` | No | Present in `.env.example`. The Anthropic helper always uses `claude-sonnet-4-20250514` |
 
 The JSON store is `server/data/db.json`. That `data/` directory is gitignored and is not in the repo. Create it before the first start, or database initialization fails:
 
@@ -49,7 +49,7 @@ The API listens at [http://localhost:3001](http://localhost:3001). Scripts in `s
 
 There is no `npm start` / `npm run start` script.
 
-`server/start-server.sh` installs dependencies and runs `npm run watch`. Invoke it from the repo root (`cd server` is relative to the current directory).
+`server/start-server.sh` installs dependencies and runs `npm run watch`. The file is not executable, and it `cd`s into `server/` relative to the current directory. From the repo root, after `server/.env.local` and `server/data/` exist, run `bash server/start-server.sh`.
 
 ### API
 
